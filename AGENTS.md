@@ -13,7 +13,7 @@ DMM began as a concept build in an agentic app builder (Emergent) and has no ong
 
 1. **Read before writing.** `memory/PRD.md` says what is built, what is only planned and what was only observed once. Keep that honesty in anything you write.
 2. **Docs and housekeeping are fair game; application code is not, unless asked.** Safe without asking: README and `docs/` fixes, link checks, typo and small doc corrections, this file, the PRD. Ask first before changing anything under `backend/` or `frontend/src/`, the root `index.html`, or anything that alters behaviour.
-3. **No secrets, ever.** Provider keys are entered in Settings and live in MongoDB. Never put a key in code, `.env`, tests, fixtures, logs, commit messages or docs. Test files must keep `REDACTED` placeholders.
+3. **No credentials in the repo, ever, in any form.** Keys are entered by the owner in Settings per session and live only in the running instance's database. Code, tests, fixtures, reports, docs, logs, commit messages and PR text carry `REDACTED` only. Need a key to test? Ask the owner to enter it, or read it from the environment at run time. Run `python scripts/check_secrets.py` before every commit (`git config core.hooksPath .githooks` automates it). If you find a real value anywhere, stop and tell the owner: deleting it is not enough, it must be rotated. See `CLAUDE.md`.
 4. **Never generalise or invent playback claims.** Playback notes (`docs/FIELD-NOTES.md`) are observations on specific releases.
 5. **State limits plainly.** No auth, readable keys in the database, playback can add a TorBox entry, conversion cannot seek past what is generated. If a doc or UI string implies otherwise, fix it.
 6. **No third-party scripts or hot-linked assets.** Anything the app loads at runtime (images, scripts, fonts beyond the existing Google Fonts link) should live in this repo or be something the user configures.
@@ -27,7 +27,10 @@ DMM began as a concept build in an agentic app builder (Emergent) and has no ong
 
 ```
 README.md, assets/readme/      public README and its editable SVG artwork
-AGENTS.md                      this file
+AGENTS.md                      this file (ends with the Handoff log)
+CLAUDE.md                      standing rules for Claude: credentials, and the handoff note
+scripts/check_secrets.py       scans staged changes, the tree or the history for real credentials
+.githooks/pre-commit           runs that check on every commit once core.hooksPath is set
 memory/PRD.md                  product notes, history, roadmap (path kept because the README links it)
 docs/                          GitHub Pages preview (index.html, browse.html, catalog.js),
                                FIELD-NOTES.md, REMOTE-ACCESS.md, screening-room.jpg
@@ -55,7 +58,7 @@ You need Python 3, Node with **Yarn Classic 1.22.22**, MongoDB running, and opti
 
 ## Tests
 
-The suites in `backend/tests/` are **integration tests against a running backend**, not unit tests. Install the tools with `pip install -r backend/requirements-dev.txt`. They read `REACT_APP_BACKEND_URL` (some files also read `/app/frontend/.env`, a path from the old hosted environment) and several expect real provider keys that are deliberately not in the repo. `backend/pytest.ini` pins `-n 2 --dist loadscope`; run serially with `-n 0`. Expect failures or errors on a machine without keys and a live backend. That does not mean the code is broken. These suites have **not** been re-run since the cleanup. Making them runnable locally is roadmap item 4. Recorded past results are in `test_reports/`.
+The suites in `backend/tests/` are **integration tests against a running backend**, not unit tests. Install the tools with `pip install -r backend/requirements-dev.txt`. They read `REACT_APP_BACKEND_URL` (some files also read `/app/frontend/.env`, a path from the old hosted environment) and several expect real provider keys that are deliberately not in the repo: supply them through the environment at run time, never in a file. `backend/pytest.ini` pins `-n 2 --dist loadscope`; run serially with `-n 0`. Expect failures or errors on a machine without keys and a live backend. That does not mean the code is broken. These suites have **not** been re-run since the cleanup. Making them runnable locally is roadmap item 4. Recorded past results are in `test_reports/`.
 
 ## Design rules
 
@@ -85,7 +88,13 @@ Removed in the handoff PR: the old platform scaffolding and everything depending
 ## Before you open a PR
 
 - Relative links in the README, `docs/` and this file resolve (a quick script or `grep` is enough).
-- No keys, personal URLs or third-party scripts in the diff.
+- `python scripts/check_secrets.py` is clean; no keys, personal URLs or third-party scripts in the diff.
 - Docs say only what the code and the field notes support.
 - If you touched the frontend or backend dependencies, say whether you ran `yarn build` and the backend import check.
 - Say in the PR description what you did **not** touch and why.
+
+## Handoff log
+
+Append-only, newest last. One short dated entry per session: what changed, what is half-done, what the owner still has to decide. Never put a secret in here. Keep this section, and pass the same instruction on to the next instance.
+
+- **2026-11-29** — Handoff PR (#4): PRD reconciled with the live app, this brief added, Emergent leftovers and the stale dependency freeze removed. The owner ruled that credentials never live in the repo, so early test credentials that had been committed were scrubbed from the whole git history (history was rewritten and force-pushed once: **old clones and old commit hashes are invalid; re-clone**), and the checker, hook and `CLAUDE.md` were added. The owner is rotating every provider key, so treat any key you ever see here as compromised. Still open: merge PR #3 then #4; the logo file (images still hot-linked from a CDN that is no longer part of this project); the dormant PayPal code; tests should read keys from the environment at run time. Tests were not re-run after the cleanup.

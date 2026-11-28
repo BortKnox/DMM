@@ -1,0 +1,5 @@
+#!/bin/sh
+# Blocks a commit that contains a real credential. One-time setup per clone:
+#   git config core.hooksPath .githooks
+PY=$(command -v python3 || command -v python) || { echo "pre-commit: python not found; cannot run the secret check" >&2; exit 1; }
+"$PY" scripts/check_secrets.py --staged

@@ -86,3 +86,9 @@ android-sdk/
 credentials.json
 *.key
 .credentials
+
+# Never commit credentials: keys are entered per session in Settings (see CLAUDE.md)
+test_credentials*
+*secret*
+!scripts/check_secrets.py
+!.env.example

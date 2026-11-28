@@ -74,7 +74,7 @@ Consequence: do not "restore" the blue theme. For new UI, either use the existin
 
 **P1 — make it continuable**
 3. **Commit a `yarn.lock`** so installs are reproducible. None is committed today.
-4. **Make the tests runnable locally.** They read `REACT_APP_BACKEND_URL` and some also read `/app/frontend/.env` (a path from the old hosted environment), and some expect real provider keys. Add a one-command local run, a fixture for the "cached" hash and clear skips when keys are absent.
+4. **Make the tests runnable locally.** Provider keys must come from environment variables at run time, never from a file. They read `REACT_APP_BACKEND_URL` and some also read `/app/frontend/.env` (a path from the old hosted environment), and some expect real provider keys. Add a one-command local run, a fixture for the "cached" hash and clear skips when keys are absent.
 5. **Split `server.py` into routers** (config, catalogue, sources, torbox, library, stremio, stream). Pure refactor; run the suite before and after.
 
 **P2 — features**
@@ -88,6 +88,7 @@ Consequence: do not "restore" the blue theme. For new UI, either use the existin
 
 - **Dormant PayPal "Pro supporter" code** in `server.py` (`PAYPAL_TIERS`, `grant_pro`, `pro_status`, PayPal keys in `get_keys`, the `pro_users` collection). No route or UI calls it. It contradicts "I do not run it as a service". Remove in a deliberate commit, not as a side effect.
 - **Removed in PR #4** (all Emergent-era): the `.emergent/` folder; `test_result.md` (its testing-agent log); `design_guidelines.json`; the unused `frontend/src/constants/testIds/`; the Emergent script, error-suppressor and PostHog snippet in `frontend/public/index.html` (the PostHog snippet was configured with session-recording options and reported to an Emergent host); the `@emergentbase/visual-edits` dev dependency (fetched from an Emergent host, so `yarn install` would have failed once it went away) and its `craco.config.js` hook; the unused `emergentintegrations` and `litellm` entries in `requirements.txt` (one a wheel on an Emergent host); the bot `.gitconfig`; the empty root `tests/__init__.py`; and the stock CRA `frontend/README.md`.
+- **Credentials** — a set of early test credentials had been committed in test files and reports; they were scrubbed from the whole history on 2026-11-29 and the keys are being rotated. The standing rule, the checker and the hook are described in `AGENTS.md` and `CLAUDE.md`.
 - **Kept on purpose** — `memory/` (the folder name is a leftover convention; the path stays because the README links to it), `test_reports/` (iteration 1–4 results, history only), and `frontend/plugins/health-check` (generic, off unless `ENABLE_HEALTH_CHECK=true`).
 - **Pages build** — `_config.yml` excludes `AGENTS.md`, `backend`, `frontend`, `memory` and `test_reports`, leaving `docs/`, the README and the artwork.
 
