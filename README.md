@@ -8,7 +8,7 @@
 
 ![DMM specification readout. Unit 03, personal media workbench. React, FastAPI, MongoDB and FFmpeg. Browser, Harbor, Stremio, VLC and MPC-HC. Active development for a trusted local instance.](assets/readme/readout.svg)
 
-**Status.** Active development on `feature/discovery-desk`. The Pages site is a static project preview with public Cinemeta browsing and search. Run your own instance for saved titles, TorBox actions, add-on installation and server conversion.
+**Status.** Active development on `main`. The Pages site is a static project preview with public Cinemeta browsing and search. Run your own instance for saved titles, TorBox actions, add-on installation and server conversion.
 
 ![DMM Discover with the light bench interface, orange controls and a film selection.](docs/screening-room.jpg)
 
@@ -40,7 +40,7 @@ You need Python 3, Node.js with **Yarn Classic 1.22.22**, and MongoDB installed 
 Start MongoDB separately, then run:
 
 ```powershell
-git clone --branch feature/discovery-desk https://github.com/BortKnox/DMM.git
+git clone https://github.com/BortKnox/DMM.git
 cd DMM/backend
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -65,7 +65,7 @@ yarn start
 Start MongoDB separately, then run:
 
 ```bash
-git clone --branch feature/discovery-desk https://github.com/BortKnox/DMM.git
+git clone https://github.com/BortKnox/DMM.git
 cd DMM/backend
 python3 -m venv .venv
 source .venv/bin/activate
