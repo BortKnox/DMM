@@ -105,7 +105,8 @@ frontend/src/pages/        # Discover, browse, detail, library, search and setti
 frontend/src/components/   # layout, media cards, player and source controls
 frontend/src/lib/api.js    # backend origin and API requests
 docs/                      # public Pages preview, catalogue and field notes
-memory/PRD.md              # product notes and iteration history
+memory/PRD.md              # product notes, iteration history and roadmap
+AGENTS.md                  # handoff brief for contributors and coding agents
 ```
 
 ## NOTES FROM THE BENCH

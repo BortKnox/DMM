@@ -1,0 +1,5 @@
+# Test tooling for backend/tests (integration suites that call a running backend).
+-r requirements.txt
+pytest==9.1.1
+pytest-xdist==3.8.0
+requests==2.34.2
