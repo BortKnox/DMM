@@ -21,7 +21,7 @@ DMM began as a concept build in an agentic app builder (Emergent) and has no ong
 
 ## Branches (important)
 
-`main` currently **lags** the work it documents. The real app is on `feature/discovery-desk` (PR #3, open). The README's clone command checks out that branch on purpose. Branch from `feature/discovery-desk` for anything that touches the app, and check PR #3's state before branching from `main`.
+`main` is the real app: PRs #3 and #4 were merged into it on 2026-11-29. The old working branch `feature/discovery-desk` still exists (the Pages site and the field notes link to it) but is merged; branch from `main` for new work.
 
 ## Repo map
 
@@ -81,7 +81,7 @@ Removed in the handoff PR: the old platform scaffolding and everything depending
 
 ## Open decisions and blockers (owner's call)
 
-1. **Merge PR #3**, then #4, so `main` matches its README.
+1. **Retire `feature/discovery-desk`** once the Pages site and `docs/FIELD-NOTES.md` stop linking to it. It is merged and safe to delete.
 2. **The logo.** The images above live on a host that is no longer part of this project and will eventually go away. Replacing them needs the logo file committed to this repo; once it is, point the add-on manifest, `api.js`, the Library fallback and a favicon at it. Do not invent a replacement mark.
 3. **The PayPal code**: confirm it can go.
 
@@ -98,3 +98,4 @@ Removed in the handoff PR: the old platform scaffolding and everything depending
 Append-only, newest last. One short dated entry per session: what changed, what is half-done, what the owner still has to decide. Never put a secret in here. Keep this section, and pass the same instruction on to the next instance.
 
 - **2026-11-29** — Handoff PR (#4): PRD reconciled with the live app, this brief added, Emergent leftovers and the stale dependency freeze removed. The owner ruled that credentials never live in the repo, so early test credentials that had been committed were scrubbed from the whole git history (history was rewritten and force-pushed once: **old clones and old commit hashes are invalid; re-clone**), and the checker, hook and `CLAUDE.md` were added. The owner is rotating every provider key, so treat any key you ever see here as compromised. **Not fully closed:** closed PRs #1 and #2 still pin pre-scrub commits on GitHub, so the old values stay fetchable by commit hash until GitHub Support purges them; the owner has to request that. Still open: merge PR #3 then #4; the logo file (images still hot-linked from a CDN that is no longer part of this project); the dormant PayPal code; tests should read keys from the environment at run time. Tests were not re-run after the cleanup.
+- **2026-11-29 (later)** — PRs #3 and #4 are merged into `main`, so `main` now matches its README. The credential scrub is live on every branch; the GitHub Support ticket for the old commits and closed PRs #1 and #2 was submitted, and a reply is pending. The owner has rotated the TorBox key; the free-tier keys are still to be swapped. Next: the logo file, the dormant PayPal code, and tests that read keys from the environment.

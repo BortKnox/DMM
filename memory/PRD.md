@@ -1,6 +1,6 @@
 # DMM — Debrid Media Manager: product notes
 
-Last reconciled: 2026-11-28, against `feature/discovery-desk` (15 commits ahead of `main`, open as PR #3).
+Last reconciled: 2026-11-29, against `main` (PRs #3 and #4 merged).
 The README is the public face; this file is the working memory: what exists, why, and what to do next.
 New here? Read `AGENTS.md` first, then this file.
 
@@ -19,13 +19,13 @@ Origin: the first concept pass was generated with Emergent, an agentic app build
 
 | Item | State |
 |---|---|
-| `main` | README, workshop artwork and `docs/` describe the feature branch; **its code is the older metallic-blue build** |
-| `feature/discovery-desk` | Holds the real current app. PR #3 into `main` is open, 15 commits ahead, 0 behind |
-| Handoff PR #4 | Docs, platform cleanup and dependency trim; targets `feature/discovery-desk` so it travels with #3 |
+| `main` | The real app, as of the merge of PRs #3 and #4 (2026-11-29); the README describes it accurately |
+| `feature/discovery-desk` | Merged into `main`; kept for now because the Pages site and field notes link to it |
+| PRs #3 and #4 | Merged: discovery desk, handoff docs, platform cleanup, credential guardrails |
 | Pages site (`docs/`) | Static preview: Cinemeta browsing and search only |
 | Build checks | After the cleanup: `yarn install` and `yarn build` succeed; the backend imports and serves `/api/` on the trimmed `requirements.txt`. The integration tests were not run (they need a live backend and provider keys) |
 
-**Until PR #3 merges, `main` and its README disagree.** That is the single most important open item.
+**`main` and its README now agree.** The open items are the logo and the owner decisions under Debt.
 
 ## Architecture (as built)
 
@@ -69,7 +69,7 @@ Consequence: do not "restore" the blue theme. For new UI, either use the existin
 ## Roadmap — in order
 
 **P0 — ship**
-1. **Merge PR #3, then #4** (or #4 into the feature branch first) so `main` matches its README. Until then the README's run commands deliberately clone `feature/discovery-desk`.
+1. ~~Merge PR #3, then #4~~ Done 2026-11-29. Optional: delete `feature/discovery-desk` once the Pages site and field notes stop linking to it.
 2. **Re-add the logo and stop hot-linking it.** The add-on manifest logo (three places in `server.py`), `frontend/src/lib/api.js` (logo and icon), and the Library fallback poster still point at images on Emergent's CDN (`static.prod-images.emergentagent.com`). They are the last Emergent references in the code. They will break when that host goes away. Needs the logo file committed to the repo (blocked on the owner supplying it); the favicon was removed in PR #4 for the same reason and returns with it.
 
 **P1 — make it continuable**
@@ -94,4 +94,4 @@ Consequence: do not "restore" the blue theme. For new UI, either use the existin
 
 ## Next tasks
 
-Start at Roadmap P0. Do not add indexers, providers or features until PR #3 is merged and the logo is back in the repo.
+Start at Roadmap P0. Do not add indexers, providers or features until the logo is back in the repo.
